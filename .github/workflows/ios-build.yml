@@ -24,9 +24,12 @@ jobs:
           mkdir -p Payload
           cp -r build/ios/iphoneos/Runner.app Payload/
           zip -r GSMARB-iOS.ipa Payload
+      - name: Read version from pubspec
+        id: ver
+        run: echo "version=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)" >> "$GITHUB_OUTPUT"
       - name: Publish IPA to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ios-v3.0.6
-          name: GSMARB iOS 3.0.6 (unsigned)
+          tag_name: ios-v${{ steps.ver.outputs.version }}
+          name: GSMARB iOS ${{ steps.ver.outputs.version }} (unsigned)
           files: GSMARB-iOS.ipa
