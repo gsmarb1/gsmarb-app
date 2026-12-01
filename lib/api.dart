@@ -20,7 +20,7 @@ class ApiException implements Exception {
 /// server errors surfaced verbatim.
 class GsmApi {
   static const base = 'https://gsmarb.com/api.php';
-  static const ua = 'GsmarbApp/3.0.6';
+  static const ua = 'GsmarbApp/3.0.7';
 
   static Future<Map<String, dynamic>> get(String action,
       [Map<String, String> params = const {}]) async {
